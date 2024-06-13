@@ -1,31 +1,31 @@
-<script>
-    const container = document.querySelector('#about .about-container ul');
-    let isDown = false;
-    let startX;
-    let scrollLeft;
+const infoList = [
+  { label: "Name", value: "Cian Justin Eleydo Cabaruan" },
+  { label: "Hobbies", value: "Coding, Eating, Gaming, etc." },
+  { label: "Occupation", value: "Student" },
+  { label: "Phone", value: "Sorry can't say :(" },
+  { label: "Email", value: "cabaruan@example.com" },
+  { label: "Age", value: "17" },
+  { label: "Address", value: "Sorry can't say :(" },
+  { label: "Date of Birth", value: "December 15, 2007" },
+  { label: "Nickname", value: "CJ" },
+];
 
-    container.addEventListener('mousedown', (e) => {
-        isDown = true;
-        container.classList.add('active');
-        startX = e.pageX - container.offsetLeft;
-        scrollLeft = container.scrollLeft;
-    });
+let currentIndex = 0;
 
-    container.addEventListener('mouseleave', () => {
-        isDown = false;
-        container.classList.remove('active');
-    });
+function showInfo(index) {
+  const infoListContainer = document.getElementById("info-list");
+  infoListContainer.innerHTML = `
+      <li>
+        <strong>${infoList[index].label}:</strong>
+        <span>${infoList[index].value}</span>
+      </li>
+    `;
+}
 
-    container.addEventListener('mouseup', () => {
-        isDown = false;
-        container.classList.remove('active');
-    });
+document.getElementById("next-btn").addEventListener("click", () => {
+  currentIndex = (currentIndex + 1) % infoList.length;
+  showInfo(currentIndex);
+});
 
-    container.addEventListener('mousemove', (e) => {
-        if (!isDown) return;
-        e.preventDefault();
-        const x = e.pageX - container.offsetLeft;
-        const walk = (x - startX) * 3; //scroll-fast
-        container.scrollLeft = scrollLeft - walk;
-    });
-</script>
+// Initial display
+showInfo(currentIndex);
