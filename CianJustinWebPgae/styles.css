@@ -4,6 +4,7 @@ body {
   padding: 0;
   background-color: #f4f4f4;
   color: #333;
+  padding-top: 0px;
 }
 header {
   background: url("yellow-blue\ background.jpg") no-repeat center center;
@@ -16,22 +17,26 @@ header {
   align-items: center;
   text-align: center;
   position: relative;
+  padding-top: 0px; /* Adjust this value based on the height of your nav */
 }
+
 nav {
-  position: absolute;
+  position: fixed;
   top: 0;
   width: 100%;
   background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+  z-index: 1000; /* Ensure the nav is on top of other elements */
+  padding: 20px 0;
 }
 nav ul {
   list-style: none;
-  padding: 10px 0;
+  padding: 0;
   margin: 0;
   display: flex;
   justify-content: center;
 }
 nav ul li {
-  margin: 20px;
+  margin: 0 20px;
 }
 nav ul li a {
   color: #fff;
@@ -75,15 +80,15 @@ main::before {
     0,
     0,
     0,
-    0.5
+    0.1
   ); /* Semi-transparent overlay to darken the background */
-  z-index: 1;
+  z-index: -1;
 }
 section {
-  margin: 2em 0;
-  position: relative;
-  z-index: 2; /* Ensure the text is above the overlay */
+  margin: 2em;
 }
+
+/*ABOUT SECTION*/
 #about {
   display: flex;
   flex-direction: column;
@@ -120,25 +125,30 @@ section {
 #about ul {
   list-style: none;
   padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
   max-width: 100%;
   padding: 1em 0;
   margin: 0;
 }
 
 #about ul li {
-  width: 300px;
+  width: 200px;
+  height: 200px;
   background-color: white;
   border-radius: 15px;
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 20px;
+  justify-content: space-between;
+  padding-top: 90px;
+  padding-bottom: 80px;
   box-sizing: border-box;
   position: relative;
   overflow: hidden;
   border: 2px solid #e0e0e0;
-  font-size: 1.2em;
 }
 
 #about ul li:hover {
@@ -157,6 +167,151 @@ section {
   font-size: 23px;
 }
 
+/*PROJECTS SECTION*/
+#projects {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2em;
+  background-color: rgba(
+    255,
+    255,
+    255,
+    0.9
+  ); /* Light background with some transparency */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for a lifted effect */
+  border-radius: 10px; /* Rounded corners */
+  max-width: 800px;
+  margin: 2em auto; /* Center the section */
+  color: #333; /* Darker text color for readability */
+  font-family: "Helvetica Neue", sans-serif; /* Better font for aesthetics */
+  text-align: center;
+}
+
+#projects h2 {
+  font-size: 2.5em;
+  margin-bottom: 1em;
+}
+
+#projects .projects-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 1em 0;
+  margin: 0;
+}
+
+#projects .projects-list li {
+  width: 500px;
+  height: 300px;
+  background-color: white;
+  border-radius: 15px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 90px;
+  padding-bottom: 80px;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #e0e0e0;
+}
+
+#projects .projects-list li:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 16px rgba(65, 63, 63, 0.2);
+}
+
+#projects .projects-list li strong {
+  font-weight: bold;
+  display: block;
+  font-size: 1.2em;
+  margin-bottom: 0.5em;
+}
+
+#projects .subtitle {
+  font-size: 23px;
+}
+
+/*BLOG SECTION*/
+#blog {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2em;
+  background-color: rgba(
+    255,
+    255,
+    255,
+    0.9
+  ); /* Light background with some transparency */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for a lifted effect */
+  border-radius: 10px; /* Rounded corners */
+  max-width: 800px;
+  margin: 2em auto; /* Center the section */
+  color: #333; /* Darker text color for readability */
+  font-family: "Helvetica Neue", sans-serif; /* Better font for aesthetics */
+  text-align: center;
+}
+
+#blog h2 {
+  font-size: 2.5em;
+  margin-bottom: 1em;
+}
+
+#blog .blog-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 1em 0;
+  margin: 0;
+}
+
+#blog .blog-list li {
+  width: 500px;
+  height: 300px;
+  background-color: white;
+  border-radius: 15px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 90px;
+  padding-bottom: 80px;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #e0e0e0;
+}
+
+#blog .blog-list li:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 16px rgba(65, 63, 63, 0.2);
+}
+
+#blog .blog-list li strong {
+  font-weight: bold;
+  display: block;
+  font-size: 1.2em;
+  margin-bottom: 0.5em;
+}
+
+#blog .subtitle {
+  font-size: 23px;
+}
+
+/*FOOTER SECTION*/
 footer {
   background-color: #333;
   color: #fff;
@@ -166,19 +321,4 @@ footer {
 footer a {
   color: #fff;
   text-decoration: none;
-}
-
-#next-btn {
-  padding: 10px 20px;
-  font-size: 1.2em;
-  margin-top: 20px;
-  cursor: pointer;
-  background-color: #333;
-  color: #fff;
-  border: none;
-  border-radius: 5px;
-}
-
-#next-btn:hover {
-  background-color: #ffcc00;
 }
