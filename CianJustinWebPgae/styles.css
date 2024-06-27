@@ -20,6 +20,20 @@ header {
   padding-top: 0px; /* Adjust this value based on the height of your nav */
 }
 
+.profile-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 50px;
+}
+
+.profile-picture {
+  border-radius: 50%;
+  width: 350px;
+  height: 350px;
+  margin-right: 20px;
+}
+
 nav {
   position: fixed;
   top: 0;
@@ -27,6 +41,7 @@ nav {
   background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
   z-index: 1000; /* Ensure the nav is on top of other elements */
   padding: 20px 0;
+  transition: top 0.3s;
 }
 nav ul {
   list-style: none;
@@ -60,7 +75,7 @@ nav ul li a:hover {
 }
 header h1 {
   margin: 0;
-  font-size: 4em; /* Adjust the font size as needed */
+  font-size: 5em; /* Adjust the font size as needed */
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Optional: adds a shadow to the text for better readability */
 }
 main {
