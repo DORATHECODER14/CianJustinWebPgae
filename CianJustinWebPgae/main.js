@@ -1,24 +1,37 @@
-let lastScrollTop = 0;
-const navbar = document.getElementById("navbar");
-let scrollTimeout;
+const nav = document.querySelector("nav");
+let timeoutId;
+
+const sectionsToHideNav = ["about", "projects", "blog", "contact"];
 
 window.addEventListener("scroll", () => {
-  clearTimeout(scrollTimeout);
+  const currentSection = getCurrentSection();
 
-  const currentScroll =
-    window.pageYOffset || document.documentElement.scrollTop;
-
-  if (currentScroll > lastScrollTop) {
-    // Scrolling down
-    navbar.style.top = "-60px";
+  if (currentSection && sectionsToHideNav.includes(currentSection)) {
+    if (window.scrollY > 0) {
+      nav.style.top = "0";
+      clearTimeout(timeoutId);
+    } else {
+      nav.style.top = "-100px";
+      timeoutId = setTimeout(() => {
+        nav.style.top = "-100px";
+      }, 3000);
+    }
   } else {
-    // Scrolling up
-    navbar.style.top = "0";
+    nav.style.top = "0";
+    clearTimeout(timeoutId);
   }
-  lastScrollTop = currentScroll <= 0 ? 0 : currentScroll; // For Mobile or negative scrolling
-
-  // Set timeout to remove the navbar when scrolling stops
-  scrollTimeout = setTimeout(() => {
-    navbar.style.top = "-60px";
-  }, 2000); // Adjust the delay as needed
 });
+
+function getCurrentSection() {
+  const sections = document.querySelectorAll("section");
+
+  for (const section of sections) {
+    const rect = section.getBoundingClientRect();
+
+    if (rect.top <= 0 && rect.bottom > 0) {
+      return section.id;
+    }
+  }
+
+  return null;
+}
